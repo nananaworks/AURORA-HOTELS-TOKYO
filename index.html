@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>AURORA HOTELS TOKYO — Stillness</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:        #0E1A2B;   /* Midnight Navy   */
+    --ink-2:      #2A3A4F;
+    --ink-3:      #6F7989;
+    --gold:       #B89B5E;   /* Champagne Gold  */
+    --gold-soft:  #D8C79C;
+    --ivory:      #F7F3EA;   /* Ivory White     */
+    --ivory-2:    #EFE9DA;
+    --ivory-3:    #E5DEC8;
+    --green:      #1F3A34;   /* Deep Green      */
+    --paper:      #FBF8F1;
+    --line:       rgba(14,26,43,.12);
+    --line-soft:  rgba(14,26,43,.06);
+
+    --r:          4px;
+    --sec-gap:    80px;
+    --container:  1280px;
+    --side:       64px;
+  }
+  *{box-sizing:border-box}
+  html{ scroll-behavior:smooth; scroll-padding-top:90px; }
+  html,body{ overflow-x:hidden; max-width:100%; }
+  html,body{margin:0;padding:0;background:var(--ivory);color:var(--ink);
+    font-family:"Noto Serif JP","Cormorant Garamond",serif;
+    font-size:16px; line-height:1.75; font-weight:400;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  img{display:block; max-width:100%; height:auto}
+
+  /* ── primitives ─────────────────────────────────── */
+  .container{ max-width:var(--container); margin:0 auto; padding:0 var(--side); }
+  .full{ width:100%; }
+  .eyebrow{
+    font-family:"Cormorant Garamond",serif; font-weight:400;
+    font-size:11px; letter-spacing:.36em; text-transform:uppercase;
+    color:var(--gold); display:inline-flex; align-items:center; gap:14px;
+  }
+  .eyebrow::before, .eyebrow.bi::after{
+    content:""; display:inline-block; width:36px; height:1px; background:var(--gold);
+  }
+  .h-display{
+    font-family:"Noto Serif JP","Cormorant Garamond",serif;
+    font-weight:500; font-size:32px; line-height:1.45; letter-spacing:.02em;
+    color:var(--ink); margin:18px 0 0;
+  }
+  .h-display.en{ font-family:"Cormorant Garamond",serif; font-weight:400; letter-spacing:.06em; }
+  .lead{ font-size:16px; line-height:1.95; color:var(--ink-2); max-width:64ch; }
+  .small{ font-size:13px; line-height:1.7; color:var(--ink-3); }
+  .meta{ font-family:"Cormorant Garamond",serif; font-weight:400; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); }
+  .rule{ width:100%; height:1px; background:var(--line); border:0; }
+  .rule.gold{ background:var(--gold); }
+  .rule.short{ width:48px; height:1px; background:var(--gold); display:block; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:14px;
+    padding:14px 22px; border:1px solid var(--ink);
+    border-radius:var(--r); background:transparent; color:var(--ink);
+    font-family:"Cormorant Garamond",serif; font-size:14px;
+    letter-spacing:.28em; text-transform:uppercase; font-weight:500;
+    transition:all .25s ease; cursor:pointer;
+  }
+  .btn .arr{ font-family:"Noto Sans JP",sans-serif; font-weight:300; font-size:14px; }
+  .btn:hover{ background:var(--ink); color:var(--ivory); }
+  .btn.gold{ border-color:var(--gold); color:var(--ink); }
+  .btn.gold:hover{ background:var(--gold); color:var(--ivory); border-color:var(--gold); }
+  .btn.solid{ background:var(--ink); color:var(--ivory); border-color:var(--ink); }
+  .btn.solid:hover{ background:var(--gold); color:var(--ivory); border-color:var(--gold); }
+  .btn.ghost-ivory{ border-color:var(--ivory); color:var(--ivory); }
+  .btn.ghost-ivory:hover{ background:var(--ivory); color:var(--ink); }
+
+  section{ padding: var(--sec-gap) 0; }
+  section.tight{ padding: 48px 0; }
+
+  /* ── header ─────────────────────────────────────── */
+  .nav-wrap{
+    position:fixed; inset:0 0 auto 0; z-index:50;
+    background:rgba(247,243,234,.86);
+    backdrop-filter: saturate(120%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; gap:32px;
+    padding:18px var(--side);
+  }
+  .nav .logo{ display:flex; align-items:center; gap:12px; }
+  .nav .logo img{ width:32px; height:32px; object-fit:contain; }
+  .nav .logo .wm{
+    font-family:"Cormorant Garamond",serif; font-weight:500;
+    letter-spacing:.36em; font-size:15px; color:var(--ink);
+  }
+  .nav .logo .wm small{ display:block; font-size:9px; letter-spacing:.34em; color:var(--gold); margin-top:2px;}
+  .nav-items{ display:flex; gap:34px; margin-left:auto; align-items:center; }
+  .nav-items a{
+    font-family:"Cormorant Garamond",serif; font-weight:500;
+    font-size:13px; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding:6px 0;
+  }
+  .nav-items a:hover{ color:var(--gold); }
+  .nav-items .en-link{ border:1px solid var(--ink); padding:6px 14px; }
+  .nav-items .en-link:hover{ background:var(--ink); color:var(--ivory); }
+  .nav-items .cta{
+    background:var(--ink); color:var(--ivory); padding:11px 22px; letter-spacing:.28em;
+    border:1px solid var(--ink); border-radius:var(--r);
+  }
+  .nav-items .cta:hover{ background:var(--gold); border-color:var(--gold); color:var(--ivory); }
+
+  /* mobile nav (additive — hidden on desktop) */
+  .nav-toggle{
+    display:none; margin-left:auto; align-items:center; gap:10px;
+    background:transparent; border:0; cursor:pointer; padding:6px 0;
+    font-family:"Cormorant Garamond",serif; font-weight:500;
+    font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--ink);
+  }
+  .nav-toggle .bars{ position:relative; width:24px; height:10px; }
+  .nav-toggle .bars i{
+    position:absolute; left:0; width:100%; height:1px; background:var(--ink);
+    transition: transform .25s ease, opacity .2s ease;
+  }
+  .nav-toggle .bars i:nth-child(1){ top:0; }
+  .nav-toggle .bars i:nth-child(2){ bottom:0; }
+  .nav-toggle[aria-expanded="true"] .bars i:nth-child(1){ top:4px; transform:rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .bars i:nth-child(2){ bottom:5px; transform:rotate(-45deg); }
+  .mobile-menu{
+    position:fixed; inset:0; z-index:49;
+    background:rgba(247,243,234,.97);
+    backdrop-filter: saturate(120%) blur(12px);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    gap:6px; padding:80px 24px 40px;
+    opacity:0; visibility:hidden; transform:translateY(-12px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
+  }
+  .mobile-menu.open{ opacity:1; visibility:visible; transform:translateY(0); }
+  .mobile-menu a{
+    font-family:"Cormorant Garamond",serif; font-weight:500;
+    font-size:18px; letter-spacing:.34em; text-transform:uppercase;
+    color:var(--ink); padding:16px 0;
+  }
+  .mobile-menu a:hover{ color:var(--gold); }
+  .mobile-menu a.cta{
+    margin-top:18px; background:var(--ink); color:var(--ivory);
+    padding:14px 28px; border-radius:var(--r); font-size:14px;
+  }
+
+  /* ── hero ───────────────────────────────────────── */
+  .hero{
+    position:relative; padding:0; min-height: 100vh;
+    overflow:hidden;
+  }
+  .hero-img{
+    position:absolute; inset:0; z-index:1;
+    background-size:cover; background-position:center;
+  }
+  .hero-img::after{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(14,26,43,.05) 0%, rgba(14,26,43,.0) 30%, rgba(14,26,43,.5) 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    min-height: 100vh; display:flex; flex-direction:column; justify-content:space-between;
+    padding: 140px var(--side) 56px;
+  }
+  .hero-copy{ max-width: 720px; color:var(--ivory); }
+  .hero-copy .eyebrow{ color:var(--gold-soft); }
+  .hero-copy .eyebrow::before{ background:var(--gold-soft); }
+  .hero-headline{
+    font-family:"Noto Serif JP",serif; font-weight:400;
+    font-size: clamp(36px, 4.6vw, 62px); line-height:1.55;
+    color:var(--ivory); margin:24px 0 0; letter-spacing:.04em;
+  }
+  .hero-subline{
+    margin-top:22px; font-family:"Cormorant Garamond",serif;
+    font-size:17px; letter-spacing:.22em; color:var(--gold-soft); font-weight:400;
+    text-transform:uppercase;
+  }
+  .hero-scroll{
+    font-family:"Cormorant Garamond",serif; font-size:11px;
+    letter-spacing:.4em; color:var(--ivory); text-transform:uppercase;
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero-scroll .l{ display:block; width:60px; height:1px; background:var(--ivory); opacity:.6;}
+
+  /* ── reservation bar ─────────────────────────────── */
+  .reserve{
+    position:relative; z-index:3; margin-top:-44px;
+  }
+  .reserve-inner{
+    background:var(--paper); border:1px solid var(--line);
+    display:grid; grid-template-columns: 1.1fr 1.1fr 1.1fr 1.4fr;
+    align-items:stretch;
+    box-shadow: 0 30px 60px -30px rgba(14,26,43,.25);
+  }
+  .reserve .cell{
+    position:relative;
+    padding:22px 28px; border-right:1px solid var(--line);
+    display:flex; flex-direction:column; gap:6px; min-height: 96px; justify-content:center;
+  }
+  .reserve .cell:last-of-type{ border-right:none; }
+  .reserve .cell .lbl{
+    font-family:"Cormorant Garamond",serif; font-size:11px;
+    letter-spacing:.34em; text-transform:uppercase; color:var(--gold);
+  }
+  .reserve .cell .v{
+    font-family:"Noto Serif JP",serif; font-weight:400;
+    font-size:18px; color:var(--ink); letter-spacing:.02em;
+  }
+  .reserve .cell .v small{ display:block; font-size:11px; color:var(--ink-3); letter-spacing:.18em; }
+  .reserve .submit{
+    background:var(--ink); color:var(--ivory); display:flex; align-items:center; justify-content:center;
+    gap:14px; padding: 0 28px;
+    font-family:"Cormorant Garamond",serif; font-size:15px; letter-spacing:.36em; text-transform:uppercase;
+    border:none; border-radius:0; cursor:pointer;
+    transition:background .2s ease;
+  }
+  .reserve .submit:hover{ background:var(--gold); }
+  .reserve .submit .arr{ font-weight:300; font-size:18px; }
+
+  /* reservation pickers (additive — visuals unchanged) */
+  .reserve .cell .date-input{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0; border:0; padding:0; margin:0; cursor:pointer;
+    font: inherit; -webkit-appearance:none; appearance:none;
+  }
+  .reserve .cell.has-picker:focus-within{ outline:1px solid var(--gold); outline-offset:-1px; }
+  .reserve .cell .guests-ctl{
+    display:flex; align-items:center; gap:16px;
+  }
+  .reserve .cell .guests-ctl #g-disp{ flex:1; }
+  .reserve .cell .stp{
+    background:transparent; border:1px solid var(--line); color:var(--gold);
+    width:26px; height:26px; border-radius:50%; cursor:pointer;
+    font-family:"Cormorant Garamond",serif; font-size:16px; line-height:1;
+    display:flex; align-items:center; justify-content:center; padding:0;
+    transition: all .2s ease; flex:none;
+  }
+  .reserve .cell .stp:hover{ border-color:var(--gold); background:var(--gold); color:var(--ivory); }
+
+  /* ── quick links row ─────────────────────────────── */
+  .quick{
+    margin-top: 56px;
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .quick a{
+    display:flex; flex-direction:column; gap:8px;
+    padding: 28px 24px; border-right:1px solid var(--line);
+    transition: background .25s ease;
+  }
+  .quick a:last-child{ border-right:none; }
+  .quick a:hover{ background:var(--paper); }
+  .quick .lbl{
+    font-family:"Cormorant Garamond",serif; font-size:11px; letter-spacing:.34em;
+    color:var(--gold); text-transform:uppercase;
+  }
+  .quick .ttl{
+    font-family:"Noto Serif JP",serif; font-weight:500; font-size:18px; color:var(--ink);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .quick .ttl .arr{ font-family:"Cormorant Garamond",serif; font-weight:300; color:var(--ink-3);}
+
+  /* ── philosophy / intro ──────────────────────────── */
+  .philosophy{
+    display:grid; grid-template-columns: 1fr 1.4fr; gap: 88px; align-items:start;
+  }
+  .philosophy .left{ position:sticky; top:120px; }
+  .philosophy .mark{ width:64px; height:64px; opacity:.85; }
+  .philosophy .quote{
+    font-family:"Noto Serif JP",serif; font-weight:300;
+    font-size:28px; line-height:1.95; letter-spacing:.04em; color:var(--ink);
+  }
+  .philosophy .by{ margin-top:36px; }
+
+  /* ── cards nav (primary) ────────────────────────── */
+  .cards-h{
+    display:flex; justify-content:space-between; align-items:end; margin-bottom:48px; gap:24px;
+  }
+  .cards-h .h-display{ margin:8px 0 0; }
+  .cards{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:32px 24px;
+  }
+  .cards .card{ display:flex; flex-direction:column; gap:16px; }
+  .cards .card .img{
+    aspect-ratio: 4/5; background-size:cover; background-position:center;
+    position:relative; overflow:hidden;
+  }
+  .cards .card .img::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(14,26,43,.45) 100%);
+    pointer-events:none;
+  }
+  .cards .card .num{
+    position:absolute; top:14px; left:16px; z-index:2;
+    font-family:"Cormorant Garamond",serif; font-size:11px; letter-spacing:.32em; color:var(--ivory);
+    text-transform:uppercase;
+  }
+  .cards .card .ja{
+    font-family:"Noto Serif JP",serif; font-weight:500; font-size:22px; color:var(--ink);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .cards .card .ja .en{
+    font-family:"Cormorant Garamond",serif; font-weight:400; font-size:12px;
+    letter-spacing:.36em; color:var(--gold); text-transform:uppercase;
+  }
+  .cards .card .desc{ font-size:14px; color:var(--ink-2); line-height:1.85; }
+  .cards .card.wide{ grid-column: span 2; }
+  .cards .card.wide .img{ aspect-ratio: 16/10; }
+  .cards .card.illustration .img{
+    background-color: var(--paper);
+    background-size: contain; background-repeat:no-repeat; background-position:center;
+  }
+
+  /* ── stay (showcase) ───────────────────────────── */
+  .stay{ background: var(--paper); }
+  .stay .stay-hero{
+    display:grid; grid-template-columns: 1fr 1fr; gap:56px; align-items:end;
+  }
+  .stay .stay-hero .img{
+    aspect-ratio: 4/5; background-size:cover; background-position:center;
+  }
+  .stay .stay-hero .copy{ padding-bottom: 24px;}
+  .stay .stay-hero .copy .lead{ margin:22px 0 28px; }
+  .stay .stay-hero .timeline{
+    margin-top:32px; border-top:1px solid var(--line); padding-top:24px;
+  }
+  .stay .stay-hero .timeline .row{
+    display:grid; grid-template-columns: 90px 1fr; gap:24px;
+    padding: 12px 0; border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+  }
+  .stay .stay-hero .timeline .t{
+    font-family:"Cormorant Garamond",serif; font-size:14px; letter-spacing:.2em; color:var(--gold);
+  }
+  .stay .stay-hero .timeline .d{ color:var(--ink-2); }
+
+  .rooms-h{ margin: 88px 0 32px; display:flex; justify-content:space-between; align-items:end;}
+  .rooms-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:32px 24px;
+  }
+  .rooms-grid .room .img{ aspect-ratio:4/5; background-size:cover; background-position:center; }
+  .rooms-grid .room .meta{
+    display:flex; justify-content:space-between; padding:14px 0 6px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:"Cormorant Garamond",serif; font-size:12px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold);
+  }
+  .rooms-grid .room .name{
+    margin-top:10px; font-family:"Noto Serif JP",serif; font-weight:500; font-size:18px;
+  }
+  .rooms-grid .room .specs{
+    margin-top:4px; font-size:13px; color:var(--ink-3); letter-spacing:.04em;
+  }
+
+  /* comparison table */
+  .cmp{
+    margin-top:64px; width:100%; border-collapse:collapse;
+    font-family:"Noto Serif JP",serif; font-size:14px; color:var(--ink);
+  }
+  .cmp thead th{
+    text-align:left; padding: 16px 14px;
+    font-family:"Cormorant Garamond",serif; font-weight:500; letter-spacing:.28em;
+    font-size:12px; text-transform:uppercase; color:var(--gold);
+    border-bottom:1px solid var(--gold);
+  }
+  .cmp tbody td{
+    padding:18px 14px; border-bottom:1px solid var(--line-soft); color:var(--ink-2);
+  }
+  .cmp tbody td:first-child{ color:var(--ink); font-weight:500; }
+  .cmp tbody tr:hover{ background: rgba(184,155,94,.05); }
+
+  /* ── dining (3 col card) ────────────────────────── */
+  .dining-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+  }
+  .dining-grid .card .img{ aspect-ratio:4/5; background-size:cover; background-position:center; }
+  .dining-grid .card .info{ padding-top:22px; }
+  .dining-grid .card .meta-row{
+    display:flex; justify-content:space-between;
+    font-family:"Cormorant Garamond",serif; font-size:11px; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--gold);
+    padding-bottom:12px; border-bottom:1px solid var(--line-soft);
+  }
+  .dining-grid .card .name{
+    margin-top:14px; font-family:"Noto Serif JP",serif; font-weight:500; font-size:24px;
+  }
+  .dining-grid .card .desc{ font-size:14px; color:var(--ink-2); line-height:1.9; margin-top:10px;}
+  .dining-grid .card .hrs{ margin-top:14px; font-size:12px; color:var(--ink-3); letter-spacing:.06em;}
+
+  /* ── spa (image+copy 2col, dark surface) ────────── */
+  .spa{
+    background: var(--green); color:var(--ivory);
+  }
+  .spa .eyebrow{ color:var(--gold-soft); }
+  .spa .eyebrow::before{ background:var(--gold-soft); }
+  .spa .h-display{ color:var(--ivory); }
+  .spa .lead{ color: rgba(247,243,234,.85); }
+  .spa .small{ color: rgba(247,243,234,.55); }
+  .spa-grid{
+    display:grid; grid-template-columns: 1.05fr 1fr; gap:72px; align-items:center;
+  }
+  .spa-grid .img{ aspect-ratio: 4/5; background-size:cover; background-position:center; }
+  .spa-list{ margin-top:36px; }
+  .spa-list .row{
+    display:grid; grid-template-columns: 1fr auto; gap:16px;
+    padding:18px 0; border-bottom:1px solid rgba(247,243,234,.18);
+    align-items:baseline;
+  }
+  .spa-list .row .n{
+    font-family:"Noto Serif JP",serif; font-size:18px; color:var(--ivory); font-weight:400;
+  }
+  .spa-list .row .n .sub{ display:block; font-family:"Cormorant Garamond",serif; font-size:11px; letter-spacing:.3em; color:var(--gold-soft); text-transform:uppercase; margin-top:4px; font-weight:400;}
+  .spa-list .row .price{ font-family:"Cormorant Garamond",serif; font-size:16px; letter-spacing:.16em; color:var(--gold-soft); }
+
+  /* ── anniversary / wedding ──────────────────────── */
+  .wd-grid{
+    display:grid; grid-template-columns: 1.2fr 1fr; gap:72px; align-items:center;
+  }
+  .wd-grid .img{
+    aspect-ratio: 4/3; background-size:cover; background-position:center;
+  }
+  .wd-grid .illust-pad{ background:var(--paper); padding:32px; }
+  .wd-grid .illust-pad img{ width:100%; height:auto; }
+  .wd-sub{
+    margin-top: 64px; display:grid; grid-template-columns: repeat(3, 1fr);
+    gap:48px; padding-top:48px; border-top:1px solid var(--line);
+  }
+  .wd-sub .item .lbl{
+    font-family:"Cormorant Garamond",serif; font-size:11px; letter-spacing:.34em;
+    text-transform:uppercase; color:var(--gold);
+  }
+  .wd-sub .item .ttl{ margin-top:10px; font-family:"Noto Serif JP",serif; font-weight:500; font-size:20px; }
+  .wd-sub .item .desc{ margin-top:8px; font-size:14px; color:var(--ink-2); }
+
+  /* ── about / access ─────────────────────────────── */
+  .about{ background:var(--paper); }
+  .about-grid{
+    display:grid; grid-template-columns: repeat(12, 1fr); gap:32px;
+  }
+  .about-grid .story{
+    grid-column: span 7;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items:end;
+  }
+  .about-grid .story .img{ aspect-ratio: 3/4; background-size:cover; background-position:center; }
+  .about-grid .access{
+    grid-column: span 5;
+    display:flex; flex-direction:column; gap:28px;
+  }
+  .about-grid .access .panel{
+    border:1px solid var(--line); padding:32px;
+  }
+  .about-grid .access .panel + .panel{ margin-top:0;}
+  .about-grid .access .panel h4{
+    margin:0; font-family:"Noto Serif JP",serif; font-weight:500; font-size:18px;
+  }
+  .about-grid .access .panel .row{
+    display:flex; justify-content:space-between;
+    padding:10px 0; border-bottom:1px solid var(--line-soft); font-size:14px;
+  }
+  .about-grid .access .panel .row:last-child{ border-bottom:none;}
+  .about-grid .access .panel .row .l{ color:var(--ink-3); font-family:"Cormorant Garamond",serif; letter-spacing:.18em; font-size:12px; text-transform:uppercase;}
+
+  /* ── EN guide (banner) ──────────────────────────── */
+  .en{
+    background:var(--ink); color:var(--ivory);
+  }
+  .en .container{ display:grid; grid-template-columns: 1fr 1fr; gap:80px; align-items:center; }
+  .en .eyebrow{ color:var(--gold-soft); }
+  .en .eyebrow::before{ background:var(--gold-soft); }
+  .en .h-display{ color:var(--ivory); font-family:"Cormorant Garamond",serif; font-weight:400; font-size:44px; line-height:1.3; letter-spacing:.02em; }
+  .en .lead{ color: rgba(247,243,234,.78); }
+  .en-list{ display:grid; grid-template-columns:1fr 1fr; gap:24px 36px; margin-top:8px;}
+  .en-list .item{
+    padding:24px 0; border-top:1px solid rgba(247,243,234,.18);
+  }
+  .en-list .item .ttl{
+    font-family:"Cormorant Garamond",serif; font-weight:500; font-size:16px;
+    letter-spacing:.16em; text-transform:uppercase;
+  }
+  .en-list .item .desc{ font-size:13px; color:rgba(247,243,234,.65); margin-top:8px; letter-spacing:.02em;}
+
+  /* ── reservation flow ──────────────────────────── */
+  .flow-h{ text-align:center; max-width:640px; margin: 0 auto 64px; }
+  .flow-h .h-display{ text-align:center;}
+  .flow-h .eyebrow{ display:inline-flex; }
+  .flow{
+    display:grid; grid-template-columns: repeat(5,1fr) ; gap:0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .flow .step{
+    padding: 36px 28px; border-right:1px solid var(--line);
+    position:relative;
+  }
+  .flow .step:last-child{ border-right:none; }
+  .flow .step .n{
+    font-family:"Cormorant Garamond",serif; font-size:12px; letter-spacing:.36em;
+    color:var(--gold); text-transform:uppercase;
+  }
+  .flow .step .ttl{ margin-top:14px; font-family:"Noto Serif JP",serif; font-weight:500; font-size:20px;}
+  .flow .step .desc{ margin-top:6px; font-size:13px; color:var(--ink-3); }
+  .flow .step.cv{ background:var(--ink); color:var(--ivory); }
+  .flow .step.cv .n{ color:var(--gold-soft); }
+  .flow .step.cv .desc{ color:rgba(247,243,234,.7); }
+
+  /* ── footer ────────────────────────────────────── */
+  footer{
+    background:var(--ink); color:var(--ivory);
+    padding: 88px 0 32px;
+  }
+  footer .container{ display:grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap:48px; }
+  footer h5{
+    margin:0 0 20px; font-family:"Cormorant Garamond",serif; font-weight:500;
+    font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:var(--gold);
+  }
+  footer ul{ list-style:none; padding:0; margin:0; }
+  footer li{ padding: 8px 0; font-size:14px; color: rgba(247,243,234,.78); }
+  footer li a:hover{ color:var(--gold-soft); }
+  footer .brand-block .wm{
+    font-family:"Cormorant Garamond",serif; font-weight:500;
+    letter-spacing:.34em; font-size:18px; margin-top:18px;
+  }
+  footer .brand-block .wm small{ display:block; letter-spacing:.34em; font-size:10px; color:var(--gold-soft); margin-top:4px;}
+  footer .brand-block .addr{ margin-top:24px; font-size:14px; color:rgba(247,243,234,.7); line-height:1.95; }
+  footer .brand-block .tel{ margin-top:18px; font-family:"Cormorant Garamond",serif; font-size:22px; letter-spacing:.18em; }
+  footer .copy{
+    margin-top: 64px; padding-top:24px; border-top: 1px solid rgba(247,243,234,.14);
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"Cormorant Garamond",serif; font-size:12px; letter-spacing:.28em; color:rgba(247,243,234,.5);
+    text-transform:uppercase;
+  }
+  footer .copy .sns{ display:flex; gap:18px; }
+  footer .brand-block img.mark{ width:42px; height:42px; opacity:.95; }
+
+  /* helpers per-image bg (filled inline) */
+
+  /* ── responsive ────────────────────────────────── */
+  @media (max-width: 1100px){
+    :root{ --side: 36px; --sec-gap: 64px; }
+    .nav-items{ gap:22px; }
+    .nav-items a{ letter-spacing:.24em; }
+    .reserve-inner{ grid-template-columns: 1fr 1fr; }
+    .reserve .cell{ border-bottom:1px solid var(--line);}
+    .reserve .cell:nth-child(2){ border-right:none;}
+    .reserve .submit{ grid-column: span 2; padding:22px; }
+    .quick{ grid-template-columns: 1fr 1fr; }
+    .quick a:nth-child(2){ border-right:none;}
+    .philosophy{ grid-template-columns: 1fr; gap:48px; }
+    .philosophy .left{ position:static; }
+    .cards{ grid-template-columns: 1fr 1fr; }
+    .stay .stay-hero{ grid-template-columns: 1fr; gap: 36px;}
+    .rooms-grid{ grid-template-columns: 1fr 1fr; }
+    .dining-grid{ grid-template-columns: 1fr; }
+    .spa-grid{ grid-template-columns: 1fr; gap:36px;}
+    .wd-grid{ grid-template-columns: 1fr; gap:36px; }
+    .wd-sub{ grid-template-columns: 1fr; gap:24px;}
+    .about-grid{ grid-template-columns: 1fr; }
+    .about-grid .story, .about-grid .access{ grid-column: span 1; }
+    .about-grid .story{ grid-template-columns: 1fr 1fr;}
+    .en .container{ grid-template-columns: 1fr; gap:36px;}
+    .flow{ grid-template-columns: 1fr 1fr; }
+    .flow .step{ border-right:1px solid var(--line); border-bottom: 1px solid var(--line);}
+    .flow .step:nth-child(2n){ border-right:none;}
+    footer .container{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width:640px){
+    :root{ --side:20px; --sec-gap:56px;}
+    .nav{ padding:14px 20px; gap:14px;}
+    .nav-items{ display:none; }
+    .nav-items.mobile-cta-only{ display:flex; gap:10px;}
+    .nav-toggle{ display:inline-flex; }
+    .hero-inner{ padding: 110px 20px 40px; }
+    .hero-headline{ font-size: 32px; line-height:1.6; }
+    .reserve-inner{ grid-template-columns:1fr; }
+    .reserve .cell, .reserve .cell:nth-child(2){ border-right:none; border-bottom:1px solid var(--line);}
+    .reserve .submit{ grid-column: span 1; }
+    .cards{ grid-template-columns: 1fr; }
+    .cards .card.wide{ grid-column: span 1;}
+    .rooms-grid{ grid-template-columns: 1fr;}
+    .about-grid .story{ grid-template-columns: 1fr;}
+    .h-display{ font-size:28px; }
+    footer .container{ grid-template-columns: 1fr; }
+  }
+  /* keep wide comparison table from widening the page on phones */
+  @media (max-width:768px){
+    .cmp{
+      display:block; width:100%;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+    }
+    .cmp thead, .cmp tbody, .cmp tr{ display:table; width:max-content; min-width:100%; table-layout:fixed; }
+    .cmp th, .cmp td{ white-space:nowrap; }
+  }
+</style>
+</head>
+<body data-screen-label="Top Page (Stillness)">
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="nav-wrap">
+  <div class="nav">
+    <a class="logo" href="#top">
+      <img src="assets/brand-mark.png" alt="" />
+      <span class="wm">AURORA<small>HOTELS TOKYO</small></span>
+    </a>
+    <nav class="nav-items">
+      <a href="#stay">STAY</a>
+      <a href="#dining">DINING</a>
+      <a href="#spa">SPA</a>
+      <a href="#wedding">WEDDING</a>
+      <a href="#about">ABOUT</a>
+      <a class="en-link" href="#en">EN</a>
+      <a class="cta" href="#reserve">RESERVATION</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <span class="bars"><i></i><i></i></span>
+      <span class="lbl-txt">Menu</span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#stay">STAY</a>
+  <a href="#dining">DINING</a>
+  <a href="#spa">SPA</a>
+  <a href="#wedding">WEDDING</a>
+  <a href="#about">ABOUT</a>
+  <a href="#en">EN</a>
+  <a class="cta" href="#reserve">RESERVATION</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="top">
+  <div class="hero-img" style="background-image:url('assets/hero-fv.png');"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Otemachi · Tokyo</span>
+      <h1 class="hero-headline">東京の中心で、静けさと<br />眺望を味わう滞在を。</h1>
+      <div class="hero-subline">Stillness, in the heart of Tokyo.</div>
+    </div>
+    <div class="hero-scroll"><span class="l"></span>SCROLL TO EXPLORE</div>
+  </div>
+</section>
+
+<!-- ═══════════ RESERVATION BAR ═══════════ -->
+<div class="container" id="reserve">
+  <div class="reserve">
+    <div class="reserve-inner">
+      <div class="cell has-picker">
+        <span class="lbl">Check In</span>
+        <span class="v" id="ci-disp">2026 / 06 / 14<small>SUN</small></span>
+        <input type="date" id="ci" class="date-input" value="2026-06-14" aria-label="Check in date" />
+      </div>
+      <div class="cell has-picker">
+        <span class="lbl">Check Out</span>
+        <span class="v" id="co-disp">2026 / 06 / 16<small>TUE · 2 NIGHTS</small></span>
+        <input type="date" id="co" class="date-input" value="2026-06-16" aria-label="Check out date" />
+      </div>
+      <div class="cell">
+        <span class="lbl">Guests</span>
+        <span class="v guests-ctl">
+          <button type="button" class="stp" id="gMinus" aria-label="Decrease guests">−</button>
+          <span id="g-disp">大人 2 名<small>ADULT · 2</small></span>
+          <button type="button" class="stp" id="gPlus" aria-label="Increase guests">+</button>
+        </span>
+      </div>
+      <button class="submit" id="searchBtn">Search<span class="arr">→</span></button>
+    </div>
+  </div>
+
+  <!-- quick links -->
+  <div class="quick">
+    <a href="#stay">
+      <span class="lbl">01 — Stay</span>
+      <span class="ttl">空室検索 / 予約 <span class="arr">→</span></span>
+    </a>
+    <a href="#dining">
+      <span class="lbl">02 — Dining</span>
+      <span class="ttl">レストラン予約 <span class="arr">→</span></span>
+    </a>
+    <a href="#spa">
+      <span class="lbl">03 — Spa</span>
+      <span class="ttl">スパ予約 / お問い合わせ <span class="arr">→</span></span>
+    </a>
+    <a href="#wedding">
+      <span class="lbl">04 — Inquiry</span>
+      <span class="ttl">資料請求 / お問い合わせ <span class="arr">→</span></span>
+    </a>
+  </div>
+</div>
+
+
+<!-- ═══════════ PHILOSOPHY ═══════════ -->
+<section>
+  <div class="container philosophy">
+    <div class="left">
+      <img class="mark" src="assets/brand-mark.png" alt="" />
+      <span class="eyebrow bi" style="margin-top:24px;">The Philosophy</span>
+      <h2 class="h-display">語られざる時間を、<br/>東京の真ん中に。</h2>
+    </div>
+    <div class="right">
+      <p class="quote">
+        派手なラグジュアリーではなく、静けさ、眺望、余白、<br />
+        そして上質な接客で、東京の中心に語られざる時間をつくる。<br /><br />
+        AURORA HOTELS TOKYO は、大手町の高層階に佇む小さな邸宅です。
+        皇居方面の朝靄から、夜更けの街明かりまで、ひとつの窓に映る一日を、
+        どうぞあなたの速度でお過ごしください。
+      </p>
+      <div class="by">
+        <hr class="rule short" />
+        <p class="small" style="margin-top:14px;">General Manager · Yoshihiko Saeki</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ PRIMARY CARDS ═══════════ -->
+<section class="tight">
+  <div class="container">
+    <div class="cards-h">
+      <div>
+        <span class="eyebrow">Explore by Purpose</span>
+        <h2 class="h-display">どの時間と過ごしますか。</h2>
+      </div>
+      <a class="btn" href="#stay">View All Experiences <span class="arr">→</span></a>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="#stay">
+        <div class="img" style="background-image:url('assets/suite-dusk.png');">
+          <span class="num">01 / Rooms</span>
+        </div>
+        <div class="ja">客室 <span class="en">Rooms</span></div>
+        <p class="desc">皇居方面の眺望と、和の余白を備えた 64 の客室・スイート。</p>
+      </a>
+      <a class="card" href="#dining">
+        <div class="img" style="background-image:url('assets/dining.png');">
+          <span class="num">02 / Dining</span>
+        </div>
+        <div class="ja">食事 <span class="en">Dining</span></div>
+        <p class="desc">季節を編んだコースと、最上階バーの夜景。</p>
+      </a>
+      <a class="card" href="#spa">
+        <div class="img" style="background-image:url('assets/spa.png');">
+          <span class="num">03 / Spa</span>
+        </div>
+        <div class="ja">スパ <span class="en">Spa & Wellness</span></div>
+        <p class="desc">和の香りと深い呼吸で、滞在を整える 6 室のスイート。</p>
+      </a>
+      <a class="card" href="#wedding">
+        <div class="img" style="background-image:url('assets/champagne.png');">
+          <span class="num">04 / Anniversary</span>
+        </div>
+        <div class="ja">記念日 <span class="en">Anniversary</span></div>
+        <p class="desc">二人の夜を編集する、宿泊・食事・スパの組み合わせ。</p>
+      </a>
+
+      <a class="card" href="#about">
+        <div class="img" style="background-image:url('assets/shoji.png');">
+          <span class="num">05 / Story</span>
+        </div>
+        <div class="ja">ストーリー <span class="en">Story</span></div>
+        <p class="desc">大手町と AURORA。語り続ける、私たちの一日。</p>
+      </a>
+      <a class="card" href="#about">
+        <div class="img" style="background-image:url('assets/afternoon-tea.png');">
+          <span class="num">06 / Journal</span>
+        </div>
+        <div class="ja">ジャーナル <span class="en">Journal</span></div>
+        <p class="desc">季節の便り、料理人の手帖、東京を歩く小さな案内。</p>
+      </a>
+      <a class="card" href="#en">
+        <div class="img" style="background-image:url('assets/lounge-night.png');">
+          <span class="num">07 / EN Guide</span>
+        </div>
+        <div class="ja">英語ガイド <span class="en">EN Guide</span></div>
+        <p class="desc">For overseas guests — before you book, here is everything.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ STAY ═══════════ -->
+<section class="stay" id="stay">
+  <div class="container">
+    <div class="stay-hero">
+      <div class="img" style="background-image:url('assets/suite-dusk.png');"></div>
+      <div class="copy">
+        <span class="eyebrow">Stay · Rooms</span>
+        <h2 class="h-display">あなたの 24 時間を、<br/>窓の向こうの東京と。</h2>
+        <p class="lead">
+          皇居方面 — 北、東、南の三面に開く高層階の客室。室面積 38㎡ から 180㎡ の
+          プレジデンシャル・スイートまで、過ごし方に合わせて六つの間取りを選べます。
+        </p>
+        <div style="display:flex; gap:16px;">
+          <a class="btn" href="#stay">客室を比較する <span class="arr">→</span></a>
+          <a class="btn solid" href="#reserve">空室を検索</a>
+        </div>
+
+        <div class="timeline">
+          <div class="row"><div class="t">06:30</div><div class="d">皇居方面の朝焼け、淹れたての煎茶を、窓辺で。</div></div>
+          <div class="row"><div class="t">10:00</div><div class="d">スパで深呼吸を 90 分。午後の予定はありません。</div></div>
+          <div class="row"><div class="t">18:00</div><div class="d">一段上の階のバーへ。夜景の前で、乾杯を。</div></div>
+          <div class="row"><div class="t">22:00</div><div class="d">部屋へ戻る。もう一杯。明日のことは、明日。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rooms-h">
+      <div>
+        <span class="eyebrow">Rooms · Six Types</span>
+        <h2 class="h-display">六つの間取り、それぞれの眺望。</h2>
+      </div>
+      <a class="btn" href="#reserve">全客室を見る <span class="arr">→</span></a>
+    </div>
+
+    <div class="rooms-grid">
+      <a class="room" href="#reserve">
+        <div class="img" style="background-image:url('assets/suite-dusk.png');"></div>
+        <div class="meta"><span>Deluxe</span><span>38 ㎡</span></div>
+        <div class="name">デラックス</div>
+        <div class="specs">皇居 / 北面 ・ 定員 2 名</div>
+      </a>
+      <a class="room" href="#reserve">
+        <div class="img" style="background-image:url('assets/lounge-night.png');"></div>
+        <div class="meta"><span>Premium</span><span>52 ㎡</span></div>
+        <div class="name">プレミアム</div>
+        <div class="specs">高層 / 東面 ・ 定員 2–3 名</div>
+      </a>
+      <a class="room" href="#reserve">
+        <div class="img" style="background-image:url('assets/hero-fv.png');"></div>
+        <div class="meta"><span>Executive Suite</span><span>78 ㎡</span></div>
+        <div class="name">エグゼクティブ・スイート</div>
+        <div class="specs">夜景 / 南面 ・ 定員 3 名</div>
+      </a>
+      <a class="room" href="#reserve">
+        <div class="img" style="background-image:url('assets/shoji.png');"></div>
+        <div class="meta"><span>Skyline Suite</span><span>110 ㎡</span></div>
+        <div class="name">スカイライン・スイート</div>
+        <div class="specs">最上階 / 二面採光 ・ 定員 4 名</div>
+      </a>
+    </div>
+
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th>Room Type</th>
+          <th>Size</th>
+          <th>View</th>
+          <th>Bed</th>
+          <th>Capacity</th>
+          <th style="text-align:right">From / Night</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>デラックス</td><td>38 ㎡</td><td>皇居 / 北</td><td>King × 1</td><td>2 名</td><td style="text-align:right; font-family:'Cormorant Garamond',serif; letter-spacing:.14em; color:var(--gold);">¥ 88,000</td></tr>
+        <tr><td>プレミアム</td><td>52 ㎡</td><td>高層 / 東</td><td>King × 1</td><td>2–3 名</td><td style="text-align:right; font-family:'Cormorant Garamond',serif; letter-spacing:.14em; color:var(--gold);">¥ 118,000</td></tr>
+        <tr><td>エグゼクティブ・スイート</td><td>78 ㎡</td><td>夜景 / 南</td><td>King × 1 + Sofa</td><td>3 名</td><td style="text-align:right; font-family:'Cormorant Garamond',serif; letter-spacing:.14em; color:var(--gold);">¥ 198,000</td></tr>
+        <tr><td>コーナー・スイート</td><td>92 ㎡</td><td>2 面 / 角</td><td>King × 1 + Twin</td><td>3–4 名</td><td style="text-align:right; font-family:'Cormorant Garamond',serif; letter-spacing:.14em; color:var(--gold);">¥ 248,000</td></tr>
+        <tr><td>スカイライン・スイート</td><td>110 ㎡</td><td>最上階</td><td>King × 1 + Twin</td><td>4 名</td><td style="text-align:right; font-family:'Cormorant Garamond',serif; letter-spacing:.14em; color:var(--gold);">¥ 320,000</td></tr>
+        <tr><td>プレジデンシャル</td><td>180 ㎡</td><td>パノラマ</td><td>King × 2</td><td>4 名</td><td style="text-align:right; font-family:'Cormorant Garamond',serif; letter-spacing:.14em; color:var(--gold);">¥ 680,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ═══════════ DINING ═══════════ -->
+<section id="dining">
+  <div class="container">
+    <div class="cards-h">
+      <div>
+        <span class="eyebrow">Dining & Bar</span>
+        <h2 class="h-display">食事 — 季節を、編む。</h2>
+      </div>
+      <a class="btn" href="#reserve">レストラン予約 <span class="arr">→</span></a>
+    </div>
+
+    <div class="dining-grid">
+      <div class="card">
+        <div class="img" style="background-image:url('assets/dining.png');"></div>
+        <div class="info">
+          <div class="meta-row"><span>Restaurant</span><span>32F</span></div>
+          <div class="name">日本料理 〈緑〉</div>
+          <p class="desc">皇居方面の灯りと、月替わりのコース。朝食、昼の松花堂、夜のおまかせを、静かな間にて。</p>
+          <div class="hrs">朝食 07:00 – 10:30 ・ 昼 12:00 – 14:30 ・ 夜 18:00 – 22:00</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img" style="background-image:url('assets/bar.png');"></div>
+        <div class="info">
+          <div class="meta-row"><span>Bar</span><span>34F</span></div>
+          <div class="name">スカイバー 〈藍〉</div>
+          <p class="desc">和のスピリッツと、樽出しのウイスキー。夜景の前で、灯りを落としたカウンターに腰掛けて。</p>
+          <div class="hrs">17:00 – 02:00 ・ Cover Charge ¥ 3,800</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img" style="background-image:url('assets/afternoon-tea.png');"></div>
+        <div class="info">
+          <div class="meta-row"><span>Tea Lounge</span><span>2F</span></div>
+          <div class="name">朝食 / アフタヌーンティー</div>
+          <p class="desc">陽の入る窓辺で、季節の菓子と煎茶。宿泊なさらない方も、どうぞお気軽に。</p>
+          <div class="hrs">アフタヌーンティー 13:30 – 17:00 ・ 要予約</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ SPA (dark green) ═══════════ -->
+<section class="spa" id="spa">
+  <div class="container">
+    <div class="spa-grid">
+      <div class="img" style="background-image:url('assets/spa.png');"></div>
+      <div>
+        <span class="eyebrow">Spa & Wellness</span>
+        <h2 class="h-display">深く、静かに、整える。</h2>
+        <p class="lead" style="margin-top:24px;">
+          檜と石、和紙の障子に囲まれた六つのスイート。シグネチャー 90 分から、
+          海外ゲストのジェットラグに合わせた 60 分、お二人で受けるカップル・トリートメントまで。
+        </p>
+
+        <div class="spa-list">
+          <div class="row">
+            <div class="n">シグネチャー <span class="sub">Signature · 90 min</span></div>
+            <div class="price">¥ 38,000</div>
+          </div>
+          <div class="row">
+            <div class="n">ジェットラグ <span class="sub">Jet Lag Recovery · 60 min</span></div>
+            <div class="price">¥ 26,000</div>
+          </div>
+          <div class="row">
+            <div class="n">カップル <span class="sub">Couple · 120 min</span></div>
+            <div class="price">¥ 92,000</div>
+          </div>
+          <div class="row">
+            <div class="n">フェイシャル <span class="sub">Facial · 75 min</span></div>
+            <div class="price">¥ 32,000</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:14px; margin-top:36px;">
+          <a class="btn ghost-ivory" href="#reserve">スパ × 宿泊プラン <span class="arr">→</span></a>
+          <a class="btn ghost-ivory" href="#reserve">スパ予約 / お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ ANNIVERSARY / WEDDING ═══════════ -->
+<section id="wedding">
+  <div class="container">
+    <div class="cards-h">
+      <div>
+        <span class="eyebrow">Anniversary · Wedding · MICE</span>
+        <h2 class="h-display">記念日と、その先の一日。</h2>
+      </div>
+      <a class="btn gold" href="#reserve">資料請求 / お問い合わせ <span class="arr">→</span></a>
+    </div>
+
+    <div class="wd-grid">
+      <div class="img" style="background-image:url('assets/champagne.png');"></div>
+      <div>
+        <span class="eyebrow">Anniversary Plan</span>
+        <h3 class="h-display" style="font-size:28px; margin-top:12px;">二人の夜を、編集する。</h3>
+        <p class="lead" style="margin-top:18px;">
+          スイートのアップグレード、お部屋でのシャンパンとしつらえ、
+          翌朝のレイトチェックアウト — お祝いの形は、こちらで組み合わせます。
+          記念日宿泊・レストラン・スパを、一度のご予約で。
+        </p>
+        <div style="display:flex; gap:14px; margin-top:28px;">
+          <a class="btn" href="#reserve">記念日プラン詳細 <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wd-sub">
+      <div class="item">
+        <div class="lbl">Wedding</div>
+        <h4 class="ttl">ウェディング LP</h4>
+        <p class="desc">大切な日のしつらえと、ご家族の滞在を一続きの体験として。</p>
+      </div>
+      <div class="item">
+        <div class="lbl">MICE</div>
+        <h4 class="ttl">宴会 / 法人利用</h4>
+        <p class="desc">役員会、周年記念、少人数カンファレンス。最大 120 名様まで。</p>
+      </div>
+      <div class="item">
+        <div class="lbl">Contact</div>
+        <h4 class="ttl">資料請求 / 相談</h4>
+        <p class="desc">PDF パンフレット、担当からの折返し、来館予約まで。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ ABOUT / ACCESS ═══════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="cards-h" style="margin-bottom:48px;">
+      <div>
+        <span class="eyebrow">About · Access</span>
+        <h2 class="h-display">大手町、皇居の北東に。</h2>
+      </div>
+      <a class="btn" href="#about">ストーリーを読む <span class="arr">→</span></a>
+    </div>
+
+    <div class="about-grid">
+      <div class="story">
+        <div class="img" style="background-image:url('assets/reception.png');"></div>
+        <div>
+          <span class="eyebrow">Story</span>
+          <h3 class="h-display" style="font-size:24px;">大手町の高層に、<br/>小さな邸宅を。</h3>
+          <p class="lead" style="margin-top:14px; font-size:15px;">
+            2018 年開業。建築家・隈研吾の設計による高層棟の 28 – 38 階に、
+            64 室の客室と日本料理、バー、スパ、宴会を備えた小さな邸宅です。
+          </p>
+          <div style="margin-top:24px;">
+            <a class="btn" href="#about">ホテルの物語 <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="access">
+        <div class="panel">
+          <h4>アクセス / Access</h4>
+          <div class="row"><span class="l">From Haneda</span><span>車 30 分 ・ 専用送迎</span></div>
+          <div class="row"><span class="l">From Narita</span><span>車 70 分 / N'EX 55 分</span></div>
+          <div class="row"><span class="l">Otemachi Sta.</span><span>徒歩 2 分 ・ 直結</span></div>
+          <div class="row"><span class="l">Tokyo Sta.</span><span>徒歩 7 分</span></div>
+        </div>
+        <div class="panel">
+          <h4>FAQ &amp; Concierge</h4>
+          <div class="row"><span class="l">Languages</span><span>EN / 日本語 / 中国語(2026 秋)</span></div>
+          <div class="row"><span class="l">Airport Pickup</span><span>専用車手配あり</span></div>
+          <div class="row"><span class="l">Allergy / Halal</span><span>事前ご相談で対応</span></div>
+          <div class="row"><span class="l">Concierge</span><span>LINE / WhatsApp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ EN GUIDE ═══════════ -->
+<section class="en" id="en">
+  <div class="container">
+    <div>
+      <span class="eyebrow">For Overseas Guests</span>
+      <h2 class="h-display">Before you book,<br/>here is everything you need.</h2>
+      <p class="lead" style="margin-top:24px;">
+        We do not translate — we re-write. Airport transfers, allergies, halal & vegan options,
+        a concierge over LINE or WhatsApp, and a no-hidden-fees direct booking promise.
+      </p>
+      <div style="display:flex; gap:14px; margin-top:32px;">
+        <a class="btn ghost-ivory" href="#en">Open EN Site <span class="arr">→</span></a>
+        <a class="btn ghost-ivory" href="#about">EN FAQ &amp; Concierge</a>
+      </div>
+    </div>
+    <div class="en-list">
+      <div class="item"><div class="ttl">EN Top</div><div class="desc">Hero, philosophy, the rhythm of a stay.</div></div>
+      <div class="item"><div class="ttl">EN Rooms</div><div class="desc">Sizes in ft², bed types, views.</div></div>
+      <div class="item"><div class="ttl">EN Dining</div><div class="desc">Allergies, halal, vegan, dress code.</div></div>
+      <div class="item"><div class="ttl">EN FAQ &amp; Concierge</div><div class="desc">Airport, SIM, tipping culture, payment.</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ FLOW ═══════════ -->
+<section>
+  <div class="container">
+    <div class="flow-h">
+      <span class="eyebrow">Reservation Flow</span>
+      <h2 class="h-display" style="text-align:center; margin-top:14px;">TOP から、予約完了まで。</h2>
+      <p class="small" style="text-align:center; margin-top:14px;">客室を比較し、過ごし方を選び、空室を見つけて、迷わずご予約へ。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step">
+        <div class="n">Step 01</div>
+        <div class="ttl">TOP</div>
+        <div class="desc">物語と眺望から。</div>
+      </div>
+      <div class="step">
+        <div class="n">Step 02</div>
+        <div class="ttl">客室比較</div>
+        <div class="desc">六つの間取りと眺望。</div>
+      </div>
+      <div class="step">
+        <div class="n">Step 03</div>
+        <div class="ttl">過ごし方の詳細</div>
+        <div class="desc">24 時間の物語と写真。</div>
+      </div>
+      <div class="step">
+        <div class="n">Step 04</div>
+        <div class="ttl">空室検索</div>
+        <div class="desc">日付と人数のみ。</div>
+      </div>
+      <div class="step cv">
+        <div class="n">Reserve</div>
+        <div class="ttl">予約完了</div>
+        <div class="desc">公式予約特典つき。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <div class="brand-block">
+      <img class="mark" src="assets/brand-mark.png" alt="" />
+      <div class="wm">AURORA<small>HOTELS TOKYO</small></div>
+      <div class="addr">
+        〒100-0004<br/>
+        東京都千代田区大手町 1-0-00<br/>
+        AURORA TOWER 28F – 38F
+      </div>
+      <div class="tel">+81 (0)3 0000 0000</div>
+      <div style="margin-top:24px;"><a class="btn ghost-ivory" href="#reserve">空室検索 / 予約</a></div>
+    </div>
+
+    <div>
+      <h5>Stay</h5>
+      <ul>
+        <li><a href="#stay">客室一覧</a></li>
+        <li><a href="#stay">客室タイプ比較</a></li>
+        <li><a href="#stay">プレミアム / スイート</a></li>
+        <li><a href="#wedding">記念日プラン</a></li>
+        <li><a href="#reserve">空室検索 / 予約</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Dining & Spa</h5>
+      <ul>
+        <li><a href="#dining">日本料理 〈緑〉</a></li>
+        <li><a href="#dining">スカイバー 〈藍〉</a></li>
+        <li><a href="#dining">アフタヌーンティー</a></li>
+        <li><a href="#spa">スパ トリートメント</a></li>
+        <li><a href="#spa">スパ × 宿泊プラン</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Wedding & About</h5>
+      <ul>
+        <li><a href="#wedding">ウェディング LP</a></li>
+        <li><a href="#wedding">宴会 / 法人利用</a></li>
+        <li><a href="#about">ストーリー</a></li>
+        <li><a href="#about">アクセス / 空港送迎</a></li>
+        <li><a href="#about">FAQ</a></li>
+        <li><a href="#about">ジャーナル</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>EN / Info</h5>
+      <ul>
+        <li><a href="#en">EN Top</a></li>
+        <li><a href="#en">EN Rooms</a></li>
+        <li><a href="#en">EN Dining</a></li>
+        <li><a href="#en">EN FAQ & Concierge</a></li>
+        <li><a href="#about">Contact</a></li>
+        <li><a href="#about">採用情報</a></li>
+        <li><a href="#about">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="copy">
+      <span>© 2026 AURORA HOTELS TOKYO. All Rights Reserved.</span>
+      <div class="sns"><a href="#top">Instagram</a><a href="#top">YouTube</a><a href="#top">JA · EN</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    /* ── mobile menu ─────────────────────────────── */
+    var toggle = document.getElementById('navToggle');
+    var menu   = document.getElementById('mobileMenu');
+    function setMenu(open){
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.querySelector('.lbl-txt').textContent = open ? 'Close' : 'Menu';
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    toggle.addEventListener('click', function(){
+      setMenu(!menu.classList.contains('open'));
+    });
+    menu.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') setMenu(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+    });
+
+    /* ── reservation pickers ─────────────────────── */
+    var DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+    var ci = document.getElementById('ci');
+    var co = document.getElementById('co');
+    var ciDisp = document.getElementById('ci-disp');
+    var coDisp = document.getElementById('co-disp');
+    var gDisp  = document.getElementById('g-disp');
+    var guests = 2;
+
+    function parse(v){ var p = v.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+    function fmt(d){
+      var y = d.getFullYear();
+      var m = ('0'+(d.getMonth()+1)).slice(-2);
+      var day = ('0'+d.getDate()).slice(-2);
+      return y + ' / ' + m + ' / ' + day;
+    }
+    function nights(a, b){
+      return Math.round((b - a) / 86400000);
+    }
+    function render(){
+      var inD  = parse(ci.value);
+      var outD = parse(co.value);
+      // enforce check-out strictly after check-in
+      if (nights(inD, outD) < 1){
+        outD = new Date(inD.getTime() + 86400000);
+        co.value = outD.getFullYear() + '-' +
+          ('0'+(outD.getMonth()+1)).slice(-2) + '-' +
+          ('0'+outD.getDate()).slice(-2);
+      }
+      co.min = ci.value;
+      ciDisp.innerHTML = fmt(inD) + '<small>' + DOW[inD.getDay()] + '</small>';
+      var n = nights(inD, outD);
+      coDisp.innerHTML = fmt(outD) + '<small>' + DOW[outD.getDay()] +
+        ' · ' + n + ' NIGHT' + (n === 1 ? '' : 'S') + '</small>';
+      gDisp.innerHTML = '大人 ' + guests + ' 名<small>ADULT · ' + guests + '</small>';
+    }
+    ci.addEventListener('change', render);
+    co.addEventListener('change', render);
+
+    // open the calendar when the CHECK IN / CHECK OUT cell is clicked or tapped
+    document.querySelectorAll('.cell.has-picker').forEach(function(cell){
+      var input = cell.querySelector('.date-input');
+      cell.addEventListener('click', function(){
+        if (typeof input.showPicker === 'function'){
+          try { input.showPicker(); return; } catch (err) {}
+        }
+        input.focus(); input.click();
+      });
+    });
+    document.getElementById('gMinus').addEventListener('click', function(){
+      if (guests > 1){ guests--; render(); }
+    });
+    document.getElementById('gPlus').addEventListener('click', function(){
+      if (guests < 8){ guests++; render(); }
+    });
+    document.getElementById('searchBtn').addEventListener('click', function(){
+      render();
+      var stay = document.getElementById('stay');
+      if (stay) stay.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    render();
+  })();
+</script>
+
+</body>
+</html>
